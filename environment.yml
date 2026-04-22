@@ -1,0 +1,27 @@
+name: embodiedAI
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - scikit-learn
+  - pillow
+  - imageio
+  - jupyter
+  - jupyterlab
+  - ipykernel
+  - pyqt
+  - tqdm
+  - pyyaml
+  - requests
+  - flask
+  - conda-forge::pybullet
+  - pip:
+    - stable-baselines3
+    - gymnasium
+    - open3d
+    - roboticstoolbox-python

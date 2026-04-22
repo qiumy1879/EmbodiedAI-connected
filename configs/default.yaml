@@ -1,0 +1,55 @@
+# ============================================================
+# EmbodiedAI 默认配置
+# ============================================================
+
+simulation:
+  gravity: [0, 0, -9.81]
+  timestep: 0.00416  # 1/240 s
+  render_width: 224
+  render_height: 224
+  camera_fov: 60
+  use_gui: false          # 采集数据时关闭GUI加速
+
+scene:
+  plane_urdf: "plane.urdf"
+  robot_urdf: "kuka_iiwa/model.urdf"   # pybullet_data内置
+  object_urdf: "cube_small.urdf"
+  table_urdf: "table/table.urdf"
+
+disturbances:
+  lighting:
+    enabled: true
+    modes: ["sudden_bright", "sudden_dark", "flicker", "none"]
+    intensity_range: [0.1, 2.5]   # 相对于基准强度的倍率
+    flicker_freq: 5               # Hz
+  occlusion:
+    enabled: true
+    max_occluders: 3
+    occluder_size_range: [0.03, 0.12]
+    occlusion_ratio_range: [0.0, 0.6]
+  noise:
+    enabled: true
+    joint_noise_std: 0.005        # 关节角噪声 (rad)
+    position_noise_std: 0.002     # 末端位置噪声 (m)
+
+collection:
+  num_episodes: 500
+  steps_per_episode: 50
+  causal_ratio: 0.5              # 因果样本占比
+  save_rgb: true
+  save_depth: true
+  save_segmask: true
+  output_dir: "data/raw"
+  seed: 42
+
+labels:
+  causal_features:
+    - "robot_joint_positions"    # 机器人自身状态（因果）
+    - "end_effector_pose"        # 末端执行器位姿（因果）
+    - "object_pose"              # 目标物体位姿（因果）
+    - "contact_state"            # 接触状态（因果）
+  noncausal_features:
+    - "lighting_intensity"       # 光照强度（非因果干扰）
+    - "occluder_positions"       # 遮挡物位置（非因果）
+    - "background_color"         # 背景颜色变化（非因果）
+    - "shadow_pattern"           # 阴影模式（非因果）
